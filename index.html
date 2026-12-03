@@ -20,6 +20,36 @@
 <meta name="apple-mobile-web-app-title" content="Directorio Maya">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
+<script>
+(function(){
+var msgs={}, ip=null;
+function pintar(){
+ var d=document.getElementById('diagPWA'); if(!d)return;
+ var t=''; for(var k in msgs) t+=k+': '+msgs[k]+'\n';
+ d.firstChild.textContent=t;
+}
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault(); ip=e; msgs['Chrome permite instalar']='SI'; pintar();
+ var b=document.getElementById('btnDiag'); if(b) b.style.display='block';
+});
+window.addEventListener('load',function(){
+ var d=document.createElement('div'); d.id='diagPWA';
+ d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:8px;border-radius:8px;white-space:pre-wrap';
+ d.appendChild(document.createTextNode(''));
+ var b=document.createElement('button'); b.id='btnDiag'; b.textContent='INSTALAR';
+ b.style.cssText='display:'+(ip?'block':'none')+';margin-top:6px;padding:10px;width:100%;font-weight:bold';
+ b.onclick=function(){ if(ip){ ip.prompt(); } };
+ d.appendChild(b); document.body.appendChild(d);
+ msgs['HTTPS']=(location.protocol==='https:');
+ msgs['Ya abierta como app']=window.matchMedia('(display-mode: standalone)').matches;
+ msgs['Service worker soportado']=('serviceWorker' in navigator);
+ pintar();
+ fetch('manifest.json').then(function(r){msgs['manifest.json']=r.status;pintar();}).catch(function(){msgs['manifest.json']='ERROR';pintar();});
+ fetch('sw.js').then(function(r){msgs['sw.js']=r.status;pintar();}).catch(function(){msgs['sw.js']='ERROR';pintar();});
+ if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistration().then(function(r){ msgs['SW registrado']=r?'SI':'NO'; pintar(); }); }
+});
+})();
+</script>
  <script type="application/ld+json">
 {
  "@context": "https://schema.org",
