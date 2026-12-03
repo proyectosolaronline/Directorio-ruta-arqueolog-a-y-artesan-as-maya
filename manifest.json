@@ -1,0 +1,16 @@
+{
+  "name": "Directorio Maya de Yucatán",
+  "short_name": "Directorio Maya",
+  "description": "Directorio de negocios de Yucatán: cultura maya, artesanías, historia y gastronomía.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0E17",
+  "theme_color": "#0A0E17",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
