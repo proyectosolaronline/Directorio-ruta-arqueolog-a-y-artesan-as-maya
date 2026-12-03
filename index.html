@@ -46,6 +46,9 @@ window.addEventListener('load',function(){
  pintar();
  fetch('manifest.json').then(function(r){msgs['manifest.json']=r.status;pintar();}).catch(function(){msgs['manifest.json']='ERROR';pintar();});
  fetch('sw.js').then(function(r){msgs['sw.js']=r.status;pintar();}).catch(function(){msgs['sw.js']='ERROR';pintar();});
+ ['icon-192.png','icon-512.png'].forEach(function(n){fetch(n).then(function(r){msgs[n]=r.status+' '+r.headers.get('content-type');pintar();}).catch(function(){msgs[n]='ERROR';pintar();});});
+ fetch('manifest.json').then(function(r){return r.json();}).then(function(m){msgs['manifest leido']='display='+m.display+' iconos='+(m.icons?m.icons.length:0);pintar();}).catch(function(e){msgs['manifest leido']='ERROR '+e;pintar();});
+ setTimeout(function(){ if(!ip){msgs['Chrome permite instalar']='NO (no llego el evento)';pintar();} },8000);
  if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistration().then(function(r){ msgs['SW registrado']=r?'SI':'NO'; pintar(); }); }
 });
 })();
